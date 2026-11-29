@@ -1,21 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import {
-  Play,
+  Cake,
   Check,
   ChevronDown,
   MessageCircle,
   Clock,
   Award,
   Heart,
-  Cake,
   Instagram,
 } from "lucide-react";
-
-// TODO: Reemplazar por el link real de Tiendup una vez creado el producto.
-const CHECKOUT_URL = "https://tiendup.com/PLACEHOLDER-LINK-CHECKOUT";
-// TODO: Reemplazar por el número real de WhatsApp de Myrco.
-const WHATSAPP_URL = "https://wa.me/549XXXXXXXXXX";
+import {
+  CHECKOUT_URL,
+  INSTAGRAM_URL,
+  VSL_VIDEO_URL,
+  WHATSAPP_URL,
+} from "../config";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Aprendé a hacer el bizcochuelo perfecto con el Método Myrco. Acceso de por vida, 7 módulos y consultas por WhatsApp.",
+          "Bizcochuelo esponjoso, parejo y rico con el horno que ya tenés. Curso online del Método Myrco, con acceso de por vida y consultas por WhatsApp.",
       },
     ],
   }),
@@ -49,9 +49,44 @@ function Placeholder({
   );
 }
 
+function SmartImage({
+  src,
+  alt,
+  className = "",
+  placeholder,
+  aspect = "aspect-[4/3]",
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+  placeholder: string;
+  aspect?: string;
+}) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return (
+      <Placeholder
+        label={placeholder}
+        aspect={aspect}
+        className={className}
+      />
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      className={className}
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
 function CTAButton({
   children = "Quiero anotarme",
-  href = "#oferta",
+  href = CHECKOUT_URL,
   variant = "primary",
   className = "",
 }: {
@@ -130,7 +165,7 @@ const modulos = [
 const diferenciales = [
   { icon: Cake, t: "Con el horno que ya tenés", d: "No necesitás equipamiento caro." },
   { icon: Heart, t: "Con o sin batidora", d: "Te enseño las dos técnicas." },
-  { icon: Award, t: "Producción real para eventos", d: "Aprendé a escalar tus pedidos." },
+  { icon: Award, t: "Planificá tus pedidos", d: "Aprendé a conservar y organizar tu producción con anticipación." },
   { icon: Check, t: "Desde cero, sin gastar de más", d: "Ingredientes accesibles." },
   { icon: Clock, t: "Acceso de por vida", d: "Mirá el curso a tu ritmo, cuando quieras." },
   { icon: MessageCircle, t: "Consultas por WhatsApp", d: "Contás conmigo para tus dudas." },
@@ -138,24 +173,24 @@ const diferenciales = [
 
 const faqs = [
   {
-    q: "¿Cuánto dura el acceso al curso?",
-    a: "El acceso es de por vida. Una vez que te inscribís, podés ver el curso cuando quieras y las veces que quieras, sin vencimiento.",
+    q: "¿Cuánto dura el acceso?",
+    a: "Es un pago único y el acceso es de por vida: podés ver los módulos las veces que quieras, a tu ritmo.",
   },
   {
     q: "¿Necesito tener batidora?",
-    a: "No. Te enseño la técnica con máquina y también a mano, así que podés hacer el curso con lo que ya tengas en tu cocina.",
+    a: "No hace falta que sea de pie. Con una batidora de mano, o con un batidor de alambre y un bowl grande, alcanza. En el curso te muestro las dos técnicas.",
   },
   {
     q: "¿Es para principiantes?",
-    a: "Sí. El curso está pensado para arrancar desde cero, pero también sirve si ya tenés experiencia y querés perfeccionar la técnica.",
+    a: "Sí. Está pensado desde cero: te explico las herramientas, los ingredientes y cada paso, sin conocimientos previos.",
   },
   {
     q: "¿Cómo recibo el curso?",
-    a: "Se accede desde la plataforma Tiendup con tu usuario y contraseña. Después de pagar recibís los datos de acceso por mail.",
+    a: "Cuando se confirma tu pago te llega un mail con el link de acceso. La primera vez creás tu contraseña y después entrás con tu mail desde cualquier dispositivo.",
   },
   {
     q: "¿Hay devolución?",
-    a: "Ante cualquier duda antes de comprar, podés escribirme por WhatsApp y te respondo personalmente para que decidas con toda la información.",
+    a: "[COMPLETAR: política de devolución]",
   },
 ];
 
@@ -166,13 +201,13 @@ function Landing() {
       <header className="sticky top-0 z-40 border-b border-border/50 bg-background/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
           <div className="flex items-center gap-2">
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-pink text-white">
-              <Cake className="h-5 w-5" />
-            </span>
-            <span className="font-display text-xl font-bold">
-              <span className="text-pink-strong">Myrco</span>{" "}
-              <span className="text-sky-600" style={{ color: "var(--sky)" }}>Cakes</span>
-            </span>
+            <SmartImage
+              src="/images/logo.png"
+              alt="Myrco Cakes"
+              className="h-14 w-auto max-w-[190px] object-contain sm:h-16 sm:max-w-none"
+              placeholder="LOGO MYRCO CAKES"
+              aspect="aspect-[3/1]"
+            />
           </div>
           <CTAButton className="hidden !px-5 !py-2 !text-sm sm:inline-flex">
             Quiero anotarme
@@ -187,31 +222,41 @@ function Landing() {
 
         <div className="relative mx-auto max-w-4xl text-center">
           <span className="inline-block rounded-full bg-sky/40 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-foreground">
-            Curso online · Método Myrco
+            CURSO ONLINE DE BIZCOCHUELO
           </span>
           <h1 className="mx-auto mt-4 max-w-3xl text-4xl leading-[1.05] sm:text-5xl md:text-6xl">
-            Que el <span className="text-pink-strong">bizcochuelo</span> deje de
-            ser tu <span style={{ color: "var(--sky)" }}>dolor de cabeza</span>
+            El <span style={{ color: "#F5B8D4" }}>Método</span>{" "}
+            <span style={{ color: "#A9CDEC" }}>Myrco</span>:{" "}
+            <span style={{ color: "var(--sky)" }}>bizcochuelo esponjoso</span>,
+            parejo y rico, con el horno que ya tenés
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-base text-muted-foreground sm:text-lg">
-            Mirá el video y descubrí el paso a paso para que te salga
-            perfecto, siempre — con el horno y los ingredientes que ya tenés.
+            Mirá el video y conocé el paso a paso del curso online de Miriam,
+            desde cero y sin gastar de más.
           </p>
 
           <div className="relative mt-8">
-            <div className="group relative aspect-video overflow-hidden rounded-3xl bg-gradient-to-br from-pink/60 to-sky/60 shadow-puffy">
-              <div className="absolute inset-0 grid place-items-center">
-                <button
-                  aria-label="Reproducir video de ventas"
-                  className="grid h-20 w-20 place-items-center rounded-full bg-white/95 shadow-puffy transition-transform group-hover:scale-105 sm:h-24 sm:w-24"
-                >
-                  <Play className="h-8 w-8 translate-x-0.5 fill-pink-strong text-pink-strong sm:h-10 sm:w-10" />
-                </button>
+            {VSL_VIDEO_URL !== "PEGAR_URL_DEL_VIDEO" ? (
+              <video
+                controls
+                playsInline
+                preload="metadata"
+                poster="/images/vsl-poster.png"
+                src={VSL_VIDEO_URL}
+                className="aspect-video w-full rounded-3xl bg-black shadow-puffy"
+              />
+            ) : (
+              <div className="group relative aspect-video overflow-hidden rounded-3xl bg-gradient-to-br from-pink/60 to-sky/60 shadow-puffy">
+                <div className="absolute inset-0 grid place-items-center">
+                  <div className="grid h-20 w-20 place-items-center rounded-full bg-white/95 shadow-puffy sm:h-24 sm:w-24">
+                    <span className="text-3xl text-pink-strong">▶</span>
+                  </div>
+                </div>
+                <div className="absolute bottom-4 left-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-foreground">
+                  VIDEO DE VENTAS · REEMPLAZAR
+                </div>
               </div>
-              <div className="absolute bottom-4 left-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-foreground">
-                VIDEO DE VENTAS · REEMPLAZAR
-              </div>
-            </div>
+            )}
           </div>
 
           <div className="mt-8 flex flex-col items-center gap-3">
@@ -270,7 +315,11 @@ function Landing() {
             {perfiles.map((p, i) => (
               <div
                 key={i}
-                className="flex items-start gap-3 rounded-3xl border border-border bg-white p-5 shadow-soft"
+                className={`flex items-start gap-3 rounded-3xl border border-border bg-white p-5 shadow-soft ${
+                  i === 6
+                    ? "sm:col-span-2 sm:w-[calc(50%-0.5rem)] sm:justify-self-center lg:col-span-1 lg:w-auto lg:col-start-2"
+                    : ""
+                }`}
               >
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-sky font-display font-bold text-foreground">
                   {i + 1}
@@ -285,10 +334,12 @@ function Landing() {
       {/* 4. Autoridad */}
       <section className="bg-sky/20 px-4 py-16">
         <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-2">
-          <Placeholder
-            label="FOTO DE MIRIAM AQUÍ"
+          <SmartImage
+            src="/images/miriam.jpg"
+            alt="Miriam"
+            placeholder="FOTO DE MIRIAM AQUÍ"
             aspect="aspect-[4/5]"
-            className="mx-auto w-full max-w-sm bg-white"
+            className="mx-auto aspect-[4/5] w-full max-w-sm rounded-3xl object-cover shadow-soft"
           />
           <div>
             <span className="inline-block rounded-full bg-pink px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
@@ -357,7 +408,56 @@ function Landing() {
         </div>
       </section>
 
-      {/* 6. Diferenciales */}
+      {/* 6. Bonus */}
+      <section className="bg-sky/20 px-4 py-16">
+        <div className="mx-auto max-w-5xl">
+          <div className="text-center">
+            <SectionTitle>
+              Bonus: <span className="text-pink-strong">7 sabores</span> + calculadora de costos
+            </SectionTitle>
+            <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">
+              Cuando estés dentro del curso, podés sumar un bonus para ir más allá de la base.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            <article className="overflow-hidden rounded-3xl border border-border bg-white shadow-soft">
+              <SmartImage
+                src="/images/bonus/sabores.jpg"
+                alt="Variantes de sabor"
+                placeholder="IMAGEN 7 VARIANTES DE SABOR"
+                aspect="aspect-[4/3]"
+                className="aspect-[4/3] w-full object-cover"
+              />
+              <div className="p-6">
+                <h3 className="font-display text-xl font-semibold">7 variantes de sabor</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  marmolado, chocolate, naranja, limón, zanahoria, banana y bizcochuelo de colores
+                  (mi técnica exclusiva), más agregados de frutas y frutos secos.
+                </p>
+              </div>
+            </article>
+
+            <article className="overflow-hidden rounded-3xl border border-border bg-white shadow-soft">
+              <SmartImage
+                src="/images/bonus/calculadora.gif"
+                alt="Calculadora de costos"
+                placeholder="GIF CALCULADORA DE COSTOS"
+                aspect="aspect-[4/3]"
+                className="aspect-[4/3] w-full object-cover"
+              />
+              <div className="p-6">
+                <h3 className="font-display text-xl font-semibold">Calculadora de costos</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  Para saber cuánto te sale cada bizcochuelo y a cuánto conviene venderlo.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Diferenciales */}
       <section className="bg-pink/15 px-4 py-16">
         <div className="mx-auto max-w-6xl">
           <div className="text-center">
@@ -380,7 +480,7 @@ function Landing() {
         </div>
       </section>
 
-      {/* 7. Testimonios */}
+      {/* 8. Testimonios */}
       <section className="px-4 py-16">
         <div className="mx-auto max-w-6xl">
           <div className="text-center">
@@ -390,29 +490,20 @@ function Landing() {
           </div>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {[1, 2, 3].map((i) => (
-              <div
+              <SmartImage
                 key={i}
-                className="rounded-3xl border border-border bg-white p-6 shadow-soft"
-              >
-                <Placeholder
-                  label={`FOTO ALUMNA ${i}`}
-                  aspect="aspect-square"
-                  className="mb-4 !rounded-2xl"
-                />
-                <p className="text-base italic text-foreground">
-                  “Acá va el testimonio de una alumna que hizo el curso y le
-                  cambió la vida en la cocina.”
-                </p>
-                <p className="mt-4 font-display font-semibold text-pink-strong">
-                  Nombre de la alumna
-                </p>
-              </div>
+                src={`/images/testimonios/testimonio-${i}.jpg`}
+                alt=""
+                placeholder={`TESTIMONIO ${i}`}
+                aspect="aspect-square"
+                className="aspect-square w-full rounded-3xl object-cover shadow-soft"
+              />
             ))}
           </div>
         </div>
       </section>
 
-      {/* 8. Oferta */}
+      {/* 9. Oferta */}
       <section id="oferta" className="px-4 py-16">
         <div className="mx-auto max-w-2xl">
           <div className="relative overflow-hidden rounded-[2rem] border-2 border-pink bg-white p-6 shadow-puffy sm:p-10">
@@ -421,16 +512,26 @@ function Landing() {
 
             <div className="relative text-center">
               <span className="inline-block rounded-full bg-pink-strong px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white">
-                Oferta de lanzamiento
+                CUPOS LIMITADOS
               </span>
+              <div>
+                <span className="mt-2 inline-block rounded-full bg-sky px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-foreground">
+                  25% OFF · POR 48 HORAS
+                </span>
+              </div>
               <h2 className="mt-4 text-3xl sm:text-4xl">
                 Curso de Bizcochuelo <br />
                 <span className="text-pink-strong">Método Myrco</span>
               </h2>
 
               <div className="mt-6">
-                <div className="font-display text-5xl font-bold sm:text-6xl">
-                  $37.500
+                <div className="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1">
+                  <del className="font-display text-2xl font-semibold text-muted-foreground decoration-2 sm:text-3xl">
+                    $52.000
+                  </del>
+                  <span className="font-display text-5xl font-bold sm:text-6xl">
+                    $39.000
+                  </span>
                 </div>
                 <p className="mt-1 text-sm text-muted-foreground">
                   Pago único · Acceso de por vida
@@ -443,6 +544,7 @@ function Landing() {
                   "7 módulos completos en video",
                   "Consultas por WhatsApp con Miriam",
                   "Aprendé a tu ritmo, cuando quieras",
+                  "Soporte personalizado por WhatsApp: los cupos son limitados para poder acompañarte de verdad.",
                 ].map((x) => (
                   <li key={x} className="flex items-start gap-2">
                     <Check className="mt-1 h-5 w-5 shrink-0 text-pink-strong" />
@@ -469,7 +571,7 @@ function Landing() {
         </div>
       </section>
 
-      {/* 9. FAQ */}
+      {/* 10. FAQ */}
       <section className="bg-sky/20 px-4 py-16">
         <div className="mx-auto max-w-3xl">
           <div className="text-center">
@@ -486,17 +588,15 @@ function Landing() {
       {/* Footer */}
       <footer className="border-t border-border bg-white px-4 py-10">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 text-center">
-          <Placeholder
-            label="LOGO MYRCO CAKES"
+          <SmartImage
+            src="/images/logo.png"
+            alt="Myrco Cakes"
+            placeholder="LOGO MYRCO CAKES"
             aspect="aspect-[3/1]"
-            className="w-48 !rounded-2xl"
+            className="h-16 w-auto object-contain"
           />
-          <div className="font-display text-lg">
-            <span className="text-pink-strong font-bold">Myrco</span>{" "}
-            <span style={{ color: "var(--sky)" }} className="font-bold">Cakes</span>
-          </div>
           <a
-            href="https://instagram.com/myrco.cakes"
+            href={INSTAGRAM_URL}
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-pink-strong"
           >
             <Instagram className="h-4 w-4" />
@@ -505,6 +605,13 @@ function Landing() {
           <p className="text-xs text-muted-foreground">
             © {new Date().getFullYear()} Myrco Cakes · Todos los derechos reservados
           </p>
+          <a
+            id="arrepentimiento-pendiente"
+            href="#arrepentimiento-pendiente"
+            className="text-xs text-muted-foreground underline underline-offset-4 hover:text-pink-strong"
+          >
+            Botón de arrepentimiento
+          </a>
         </div>
       </footer>
 
@@ -514,7 +621,7 @@ function Landing() {
           href={CHECKOUT_URL}
           className="flex w-full items-center justify-center rounded-full bg-pink-strong px-6 py-3.5 text-base font-bold font-display text-white active:scale-95"
         >
-          Quiero mi cupo · $37.500
+          Quiero mi cupo · $39.000
         </a>
       </div>
       <div className="h-20 sm:hidden" />
